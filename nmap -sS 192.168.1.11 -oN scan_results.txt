@@ -1,0 +1,31 @@
+ 1. Port 135/tcp – MSRPC
+Service: Microsoft Remote Procedure Call (RPC)
+Used for: Starting RPC-based services like WMI, DCOM, Active Directory queries.
+Common Exploits:
+MS03-026 – Blaster wor
+RPC buffer overflows
+Risk: High (RCE if unpatched)
+
+
+ 2. Port 139/tcp – NetBIOS-SSN
+Service: NetBIOS Session Service
+Used for: File/printer sharing over NetBIOS on older Windows networks.
+Risk:
+NetBIOS name leaks
+Can be used for SMB relay attacks
+Vulnerable to null session attacks (anonymous access)
+
+3. Port 445/tcp – Microsoft-DS
+Service: SMB over TCP (used for file sharing, domain logins)
+Risks:
+EternalBlue exploit (MS17-010)
+Ransomware uses this port (WannaCry, Petya)
+Information leakage
+
+ 4. Port 5357/tcp – WSDAPI
+Service: Web Services for Devices API (used by Windows for discovering networked printers/scanners)
+Used for: Plug and play network devices (via UPnP / WS-Discovery)
+Risks:
+Device enumeration
+Possible lateral movement if attacker exploits devices
+
